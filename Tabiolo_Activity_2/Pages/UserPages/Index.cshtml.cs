@@ -14,7 +14,7 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<User> User { get; set; } = default!;
+    public new IList<User> User { get; set; } = default!;
 
     public async Task OnGetAsync()
     {

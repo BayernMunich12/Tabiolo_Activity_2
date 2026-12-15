@@ -2,53 +2,70 @@
 @model Tabiolo_Activity_2.Pages.UserPages.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Users";
 }
 
-<h1>Index</h1>
+<section class="page-shell">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Directory</span>
+            <h1>User management</h1>
+            <p>View and maintain every account from one place.</p>
+        </div>
+        <a asp-page="Create" class="btn btn-brand">
+            <span aria-hidden="true">+</span> Add user
+        </a>
+    </div>
 
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table table-hover table-bordered">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.User[0].UserName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.User[0].UserEmail)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.User[0].DOB)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.User[0].Age)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model.User) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.UserName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.UserEmail)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.DOB)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Age)
-            </td>
-            <td>
-                    <a asp-page="./Edit" asp-route-id="@item.userId">Edit</a> |
-                    <a asp-page="./Details" asp-route-id="@item.userId">Details</a> |
-                    <a asp-page="./Delete" asp-route-id="@item.userId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    @if (Model.User.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">+</div>
+            <h2>No users yet</h2>
+            <p>Create the first user to get started.</p>
+            <a asp-page="Create" class="btn btn-brand">Create user</a>
+        </div>
+    }
+    else
+    {
+        <div class="data-card">
+            <div class="table-responsive">
+                <table class="table user-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Date of birth</th>
+                            <th>Age</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.User)
+                    {
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="avatar">@((string.IsNullOrWhiteSpace(item.UserName) ? "U" : item.UserName.Substring(0, 1).ToUpper()))</span>
+                                    <div>
+                                        <strong>@item.UserName</strong>
+                                        <span>@item.UserEmail</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@item.DOB.ToString("MMM d, yyyy")</td>
+                            <td><span class="age-pill">@item.Age</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a asp-page="./Details" asp-route-id="@item.userId" class="action-link">View</a>
+                                    <a asp-page="./Edit" asp-route-id="@item.userId" class="action-link">Edit</a>
+                                    <a asp-page="./Delete" asp-route-id="@item.userId" class="action-link danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>

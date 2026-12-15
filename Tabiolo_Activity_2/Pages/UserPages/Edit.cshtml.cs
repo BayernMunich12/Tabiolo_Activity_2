@@ -15,16 +15,16 @@ public class EditModel : PageModel
     }
 
     [BindProperty]
-    public User User { get; set; } = default!;
+    public new User User { get; set; } = default!;
 
-    public async Task<IActionResult> OnGetAsync(int? userid)
+    public async Task<IActionResult> OnGetAsync(int? id)
     {
-        if (userid is null)
+        if (id is null)
         {
             return NotFound();
         }
 
-        var user = await _context.User.FirstOrDefaultAsync(m => m.userId == userid);
+        var user = await _context.User.FirstOrDefaultAsync(m => m.userId == id);
         if (user is null)
         {
             return NotFound();

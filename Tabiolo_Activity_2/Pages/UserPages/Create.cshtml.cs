@@ -20,7 +20,10 @@ public class CreateModel : PageModel
     }
 
     [BindProperty]
-    public User User { get; set; } = default!;
+    public new User User { get; set; } = new()
+    {
+        DOB = DateTime.Today.AddYears(-18)
+    };
 
     // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
     public async Task<IActionResult> OnPostAsync()

@@ -2,42 +2,41 @@
 @model Tabiolo_Activity_2.Pages.UserPages.DetailsModel
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "User details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>User</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.UserName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.UserName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.UserEmail)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.UserEmail)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.DOB)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.DOB)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.Age)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.Age)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-page="./Edit" asp-route-id="@Model.User.userId">Edit</a> |
-    <a asp-page="./Index">Back to List</a>
-</div>
+<section class="form-page">
+    <a asp-page="./Index" class="back-link">&larr; Back to users</a>
+    <div class="profile-card">
+        <div class="profile-header">
+            <span class="profile-avatar">@((string.IsNullOrWhiteSpace(Model.User.UserName) ? "U" : Model.User.UserName.Substring(0, 1).ToUpper()))</span>
+            <div>
+                <span class="eyebrow">User profile</span>
+                <h1>@Model.User.UserName</h1>
+                <p>@Model.User.UserEmail</p>
+            </div>
+        </div>
+        <dl class="profile-details">
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.User.UserName)</dt>
+                <dd>@Html.DisplayFor(model => model.User.UserName)</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.User.UserEmail)</dt>
+                <dd>@Html.DisplayFor(model => model.User.UserEmail)</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.User.DOB)</dt>
+                <dd>@Model.User.DOB.ToString("MMMM d, yyyy")</dd>
+            </div>
+            <div>
+                <dt>@Html.DisplayNameFor(model => model.User.Age)</dt>
+                <dd>@Html.DisplayFor(model => model.User.Age) years</dd>
+            </div>
+        </dl>
+        <div class="form-actions">
+            <a asp-page="./Delete" asp-route-id="@Model.User.userId" class="btn btn-danger-light">Delete</a>
+            <a asp-page="./Edit" asp-route-id="@Model.User.userId" class="btn btn-brand">Edit user</a>
+        </div>
+    </div>
+</section>

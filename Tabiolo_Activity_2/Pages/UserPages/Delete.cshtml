@@ -2,44 +2,29 @@
 @model Tabiolo_Activity_2.Pages.UserPages.DeleteModel
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Delete user";
 }
 
-<h1>Delete</h1>
-
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Tabiolo_Activity_2.Models.User</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.UserName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.UserName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.UserEmail)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.UserEmail)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.DOB)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.DOB)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User.Age)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.Age)
-        </dd>
-    </dl>
+<section class="form-page">
+    <a asp-page="./Index" class="back-link">&larr; Back to users</a>
+    <div class="delete-card">
+        <div class="warning-icon" aria-hidden="true">!</div>
+        <span class="eyebrow">Permanent action</span>
+        <h1>Delete this user?</h1>
+        <p>This cannot be undone. The selected user's record will be permanently removed.</p>
+        <div class="delete-user">
+            <span class="profile-avatar small">@((string.IsNullOrWhiteSpace(Model.User.UserName) ? "U" : Model.User.UserName.Substring(0, 1).ToUpper()))</span>
+            <div>
+                <strong>@Model.User.UserName</strong>
+                <span>@Model.User.UserEmail</span>
+            </div>
+        </div>
     <form method="post">
         <input type="hidden" asp-for="User.userId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-page="./Index">Back to List</a>
+            <div class="form-actions">
+                <a asp-page="./Index" class="btn btn-secondary-light">Cancel</a>
+                <button type="submit" class="btn btn-danger-solid">Delete user</button>
+            </div>
     </form>
-</div>
+    </div>
+</section>
